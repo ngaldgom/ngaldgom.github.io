@@ -3,13 +3,13 @@ Program name: index.html
 Name: Nathan Galdamez Gomez
 Date created: 10/13/2026
 Date last edited: 11/09/2026 (on my local machine)/ 12/14/2026 (GitHub Pages commit)
-Version: 1.1
+Version: 1.2
 Description: This document is the medical form WITH review, clear, and submit buttons for validated data for Assignment 3.
 -->
 
 <!DOCTYPE html>
 <head>
-<title> Homework 1 Nathan </title>
+<title> Homework 3 Nathan </title>
 <link rel="stylesheet" href="stylize.css">
 </head>
 
@@ -22,7 +22,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
 	  <header>
 		  <div class="head-materials">
 			  <img src="medicalimagea1.jpg"
-				  alt="Banner Image for Assignment 1"
+				  alt="Banner Image for Assignment 3"
 				  width="200"
 				  height="200">
 			  <h1 class="banner"> FunnyBones Medical </h1>
@@ -295,6 +295,43 @@ Description: This document is the medical form WITH review, clear, and submit bu
 		  value="No" />
 		<span> N </span>
 
+	  <!-- A slider with ranges will be below -->
+	  <table>
+		  <tr>
+			  <td>
+				  <label for="salary"> Salary: </label>
+			  </td>
+			  <td>
+				  <input type="range"
+					  id="salary"
+					  name="salary"
+					  min="20000"
+					  max="100000"
+					  list="increments"
+				  > <br>
+				  
+				  $<span id="rangedisplay"></span>
+				  <datalist id="increments">
+					  <option value="20000"></option>
+					  <option value="40000"></option>
+                      <option value="60000"></option>
+                      <option value="80000"></option>
+                      <option value="100000"></option>
+				  </datalist>
+			  </td>
+		  </tr>
+
+		  <script>
+			  var slider = document.getElementById("salary");
+    		  var output = document.getElementById("rangedisplay");
+    		  output.innerHTML = slider.value;
+
+			  slider.oninput = function() {
+				  output.innerHTML = this.value;
+			  }
+		  </script>
+	  </table>
+				  
 	  <!-- A table with a textarea tag for the reasoning of scheduling an appointment is below -->
 	  <table>
 		  <tr>
