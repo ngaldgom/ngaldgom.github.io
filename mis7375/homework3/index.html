@@ -2,7 +2,7 @@
 Program name: index.html
 Name: Nathan Galdamez Gomez
 Date created: 10/13/2026
-Date last edited: 11/09/2026 (on my local machine)/ 12/14/2026 (GitHub Pages commit)
+Date last edited: 11/15/2026 (on my local machine)/ 12/15/2026 (GitHub Pages commit)
 Version: 1.2
 Description: This document is the medical form WITH review, clear, and submit buttons for validated data for Assignment 3.
 -->
@@ -77,6 +77,25 @@ Description: This document is the medical form WITH review, clear, and submit bu
 		  max="2026-10-23" 
 		  required> <br><br>
 
+	  <!-- Below will be the SSN input -->
+	 <table>
+	  <tr>
+		  <td>
+			  <label for="ssn">Social Security Number: </label>
+
+			  <input type="password"
+				  id="ssn" 
+  				  name="ssn" 
+  				  inputmode="numeric" 
+  				  pattern="\d{3}-\d{2}-\d{4}" 
+  				  maxlength="11" 
+  				  placeholder="123-45-6789 (req'd)" 
+  				  title="Enter a 9-digit SSN in the format XXX-XX-XXXX" 
+  				  required
+			  />
+		  </td>
+	  </tr>
+	 </table>
 	  <!-- Area 2 containing the email and phone number for Assignment 2 is below -->
 	  <table>
         <tr>
