@@ -2,6 +2,7 @@
 function setup() {
   pwdentry();
   checkpwd2();
+  checkemail();
 }
 
 function pwdentry() {
@@ -48,6 +49,22 @@ function checkpwd2() {
   message.textContent = matches ? "Passwords do match!" : "Passwords don't match.";
   message.className = matches ? "password-valid" : "password-invalid";
   return matches;
+}
+
+/* Email validation with Regular Expression that will be performed through JavaScript */
+function checkemail() {
+  e = document.getElementById("email").value;
+  if (e.length <= 0) {
+    document.getElementById("email_message").innerHTML = "Please enter an email";
+  }
+  else {
+    if (e.match(/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/)) {
+      document.getElementById("email_message").innerHTML = "";
+    }
+    else {
+      document.getElementById("email_message").innerHTML = "Fix the email format";
+    }
+  }
 }
 
 /* Inputted values in the form will be grabbed when the REVIEW button is clicked, calling the grabdata1() function
