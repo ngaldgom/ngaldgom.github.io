@@ -35,3 +35,13 @@ background-color: #FFEBCD;
   position: sticky;
   top: 0;
 }
+
+/* foot will be referenced as a class attribute in the div tag for the footer of index.html
+  This will implement a fixed footer that always stays at the bottom of the index.html page for consistent navigation
+*/
+.foot {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
