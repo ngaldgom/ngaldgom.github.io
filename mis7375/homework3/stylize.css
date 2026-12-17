@@ -31,6 +31,5 @@ background-color: #FFEBCD;
   This will implement the on-scroll fixed header that keeps it's position even when the page is scrolled
 */
 .head {
-  position: sticky;
-  top: 0;
+  background-color: white;
 }
