@@ -67,6 +67,30 @@ function checkemail() {
   }
 }
 
+/* Name validation that will be performed through JavaScript */
+function checkname() {
+  f = document.getElementById("fname").value;
+  l = document.getElementById("lname").value;
+  if (f.length <= 0 && l.length <= 0) {
+    document.getElementById("name_message").innerHTML = "Enter your name";
+  }
+  /* Perform validation with different messages based on the name requirements for Assignment 3 */
+  else {
+    if (f.match(/^[A-Za-z'-]{1,30}$/) && l.match(/^[A-Za-z'-]{1,30}$/)) {
+      document.getElementById("name_message").innerHTML = "";
+    }
+    else if (!/^[A-Za-z'-]{1,30}$/.test(f) && /^[A-Za-z'-]{1,30}$/.test(l)) {
+      document.getElementById("name_message").innerHTML = "Fix first name";
+    }
+    else if (/^[A-Za-z'-]{1,30}$/.test(f) && !/^[A-Za-z'-]{1,30}$/.test(l)) {
+      document.getElementById("name_message").innerHTML = "Fix last name";
+    }
+    else {
+	document.getElementById("name_message").innerHTML = "Please fix your name";
+    }
+  }
+}
+
 /* Inputted values in the form will be grabbed when the REVIEW button is clicked, calling the grabdata1() function
   grabdata1 function will be referenced in the onclick attribute in the <button type="button"> tag
 */
