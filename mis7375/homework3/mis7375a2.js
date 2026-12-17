@@ -91,6 +91,22 @@ function checkname() {
   }
 }
 
+/* User ID validation that will be performed through JavaScript */
+function checkuser() {
+  u = document.getElementById("userid").value;
+  if (u.length <= 0) {
+    document.getElementById("user_message").innerHTML = "Enter user ID";
+  }
+  else {
+    if (u.match(/^(?!\d)[A-Za-z0-9_-]{5,20}$/)) {
+      document.getElementById("user_message").innerHTML = "";
+    }
+    else {
+      document.getElementById("user_message").innerHTML = "Fix user ID format";
+    }
+  }
+}
+
 /* Inputted values in the form will be grabbed when the REVIEW button is clicked, calling the grabdata1() function
   grabdata1 function will be referenced in the onclick attribute in the <button type="button"> tag
 */
