@@ -138,6 +138,60 @@ function checkuser() {
   }
 }
 
+/* The checkdob JavaScript function will validate the inputted birth date
+	Determines if the entered date is either more than 120 years ago, exactly 120 years ago, or less than 120 years ago
+*/
+function checkdob() {
+  var dobInput = document.getElementById("dob");
+  var message = document.getElementById("dob_message");
+  if (!dobInput || !message) return false;
+
+  var value = dobInput.value;
+  if (value.length === 0) {
+    message.textContent = "";
+    dobInput.setCustomValidity("");
+    return false;
+  }
+
+  var parts = value.split("-");
+  var birthDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (parts.length !== 3 || birthDate.getFullYear() !== Number(parts[0]) ||
+      birthDate.getMonth() !== Number(parts[1]) - 1 || birthDate.getDate() !== Number(parts[2])) {
+    message.textContent = "Enter a valid date of birth.";
+    dobInput.setCustomValidity("Enter a valid date of birth.");
+    return false;
+  }
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  if (birthDate > today) {
+    message.textContent = "Date of birth cannot be in the future.";
+    dobInput.setCustomValidity("Date of birth cannot be in the future.");
+    return false;
+  }
+
+  var cutoff = new Date(today.getFullYear() - 120, today.getMonth(), today.getDate());
+  if (cutoff.getMonth() !== today.getMonth()) {
+    cutoff = new Date(today.getFullYear() - 120, today.getMonth() + 1, 0);
+  }
+
+	/* Change HTML input if more than 120 years ago */
+  if (birthDate < cutoff) {
+    message.textContent = "More than 120 years old.";
+    dobInput.setCustomValidity("Date of birth must be no more than 120 years ago.");
+    return false;
+  }
+
+	/* If less than or exactly within 120 years, the birthday is good */
+  if (birthDate.getTime() === cutoff.getTime()) {
+    message.textContent = "Exactly 120 years old.";
+  } else {
+    message.textContent = "Less than 120 years old.";
+  }
+  dobInput.setCustomValidity("");
+  return true;
+}
+
 /* Inputted values in the form will be grabbed when the REVIEW button is clicked, calling the grabdata1() function
   grabdata1 function will be referenced in the onclick attribute in the <button type="button"> tag
 */
