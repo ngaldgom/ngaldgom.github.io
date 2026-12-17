@@ -5,18 +5,32 @@ function setup() {
   checkemail();
 }
 
+/* pwdentry function will validate the password inputs and determine whether it differs from or matches a user ID input */
 function pwdentry() {
   var passwordInput = document.getElementById("pwd1");
-  if (!passwordInput) return false;
+  var userIdInput = document.getElementById("userid");
+  if (!passwordInput || !userIdInput) return false;
 
   var password = passwordInput.value;
+  var userId = userIdInput.value;
+  var differsFromUserId = userId.length === 0 || password !== userId;
+  passwordInput.setCustomValidity(
+    password.length > 0 && !differsFromUserId ? "Password must not equal your user ID." : ""
+  );
+
   var checks = [
     { id: "pwd_msg1", valid: /[a-z]/.test(password), missing: "Enter 1 or more lower case letter", validText: "Lower case letter included" },
     { id: "pwd_msg2", valid: /[A-Z]/.test(password), missing: "Enter 1 or more upper case letter", validText: "Upper case letter included" },
     { id: "pwd_msg3", valid: /[0-9]/.test(password), missing: "Enter 1 or more number", validText: "Number included" },
     { id: "pwd_msg4", valid: /[!@#$%&*\\.+()_-]/.test(password), missing: "Enter 1 or more special character", validText: "Special character included" },
-    { id: "pwd_msg5", valid: password.length >= 8, missing: "Enter at least 8 characters", validText: "At least 8 characters" }
+    { id: "pwd_msg5", valid: password.length >= 8, missing: "Enter at least 8 characters", validText: "At least 8 characters" },
   ];
+
+  var ruleMessage = document.getElementById("pwd_msg6");
+  if (ruleMessage) {
+    ruleMessage.textContent = password.length === 0 ? "" : "Password must not equal your user ID";
+    ruleMessage.className = "";
+  }
 
   var allValid = true;
   checks.forEach(function (check) {
@@ -27,6 +41,7 @@ function pwdentry() {
     if (!check.valid) allValid = false;
   });
 
+  if (!differsFromUserId) allValid = false;
   checkpwd2();
   return allValid;
 }
