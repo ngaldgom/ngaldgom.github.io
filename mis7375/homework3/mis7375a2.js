@@ -46,23 +46,39 @@ function pwdentry() {
   return allValid;
 }
 
+/* checkpwd2 function will also perform JavaScript validation for both the original password and input values
+	Determines that they meet the requirements for Assignment 3 and whether the re-entered password matches the user ID or not
+	Checks that if it matches the original password's inputted value
+*/
 function checkpwd2() {
   var passwordInput = document.getElementById("pwd1");
   var confirmationInput = document.getElementById("pwd2");
+  var userIdInput = document.getElementById("userid");
   var message = document.getElementById("pwd2_text");
-  if (!passwordInput || !confirmationInput || !message) return false;
+  if (!passwordInput || !confirmationInput || !userIdInput || !message) return false;
 
   var password = passwordInput.value;
   var confirmation = confirmationInput.value;
+  var userId = userIdInput.value;
   if (confirmation.length === 0) {
     message.textContent = "";
     message.className = "";
+    confirmationInput.setCustomValidity("");
     return false;
   }
 
+  var equalsUserId = userId.length > 0 && (password === userId || confirmation === userId);
   var matches = password === confirmation;
+  if (equalsUserId) {
+    message.textContent = "Neither password may equal your user ID.";
+    message.className = "password-invalid";
+    confirmationInput.setCustomValidity("Password must not equal your user ID.");
+    return false;
+  }
+
   message.textContent = matches ? "Passwords do match!" : "Passwords don't match.";
   message.className = matches ? "password-valid" : "password-invalid";
+  confirmationInput.setCustomValidity(matches ? "" : "Passwords must match.");
   return matches;
 }
 
