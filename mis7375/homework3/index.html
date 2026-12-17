@@ -3,7 +3,7 @@ Program name: index.html
 Name: Nathan Galdamez Gomez
 Date created: 10/13/2026
 Date last edited: 11/17/2026 (on my local machine)/ 12/16/2026 (GitHub Pages commit)
-Version: 1.5
+Version: 1.6
 Description: This document is the medical form WITH review, clear, and submit buttons for validated data for Assignment 3.
 -->
 
@@ -36,7 +36,10 @@ Description: This document is the medical form WITH review, clear, and submit bu
     <form name="makeaccount" id="makeaccount" action="thankyou.html" class="medical-form" method="get">
 
 	  <!-- Area 1 for the Assignment 2 form is below -->
-      <!-- Below is table for the user's whole name -->
+      <!-- Below is table for the user's whole name 
+		Added oninput, onfocus, and onblur attributes with <span> tag for message
+		They will help with JavaScript validation of the first and last name 
+	  -->
       <table>
         <tr>
           <td>
@@ -46,6 +49,9 @@ Description: This document is the medical form WITH review, clear, and submit bu
 				name="fname" 
 				minlength="1"
 				maxlength="30"
+				oninput="checkname()"
+				onfocus="checkname()"
+				onblur="checkname()"
 				pattern="[A-Za-z\s'-]{1,30}" 
 				required>
           </td>
@@ -63,9 +69,13 @@ Description: This document is the medical form WITH review, clear, and submit bu
 				name="lname" 
 				minlength="1"
 				maxlength="30"
+				oninput="checkname()"
+				onfocus="checkname()"
+				onblur="checkname()"
 				pattern="[a-zA-Z2-5'-]+" 
 				required>
 		  </td>
+		  <td><span id="name_message"></span></td>
          </tr>
       </table> <br>
 
