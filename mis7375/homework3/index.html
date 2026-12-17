@@ -508,11 +508,15 @@ Description: This document is the medical form WITH review, clear, and submit bu
 	  <!-- REVIEW button below will reference a JavaScript function in the attached .js file in this repository
 		This will display the user's intputted values
 	  -->
-	  <button type="button" onclick='grabdata1()'> REVIEW </button>
+	  <input type="button" onclick='grabdata1()' value="REVIEW">
 
-	  <!-- CLEAR AND START OVER and sUBMIT buttons will be below with their respective types -->
-	  <button type="reset"> CLEAR AND START OVER </button>
-	  <button type="submit"> SUBMIT </button>
+	  <!-- VALIDATE button will reference a JavaScript function called "reviewform"
+		Checks if the ADVANCED EDITING inputted values desired for Assignment 3 are met or not
+	  -->
+		<input type="button" value="VALIDATE" onclick='reviewform()'>
+	  <!-- CLEAR AND START OVER and SUBMIT buttons will be below with their respective types -->
+	  <input type="reset" value="CLEAR AND START OVER">
+	  <input type="submit" value="SUBMIT" id="submit" disabled>
     </form>
   </div>
 
