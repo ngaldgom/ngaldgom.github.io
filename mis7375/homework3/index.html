@@ -2,8 +2,8 @@
 Program name: index.html
 Name: Nathan Galdamez Gomez
 Date created: 10/13/2026
-Date last edited: 11/22/2026 (on my local machine)/ 12/16/2026 (GitHub Pages commit)
-Version: 1.8
+Date last edited: 11/26/2026 (on my local machine)/ 12/17/2026 (GitHub Pages commit)
+Version: 2.0
 Description: This document is the medical form WITH review, clear, and submit buttons for validated data for Assignment 3.
 -->
 
@@ -79,13 +79,21 @@ Description: This document is the medical form WITH review, clear, and submit bu
          </tr>
       </table> <br>
 
-	  <!-- The patient's birthday has to be within last 120 years -->
+	  <!-- The patient's birthday has to be within last 120 years 
+		The oninput and onchange attributes will call on the JavaScript function "checkdob()" from mis7375a2.js
+		This will perform JavaScript validation on the inputted birth date and display a different message
+		Message will depend on if the date is over 120 years, exactly 120 years, or less than 120 years ago
+	  -->
       <label for="dob"> Date of Birth: </label>
       <input type="date"
-		  id="dob" name="dob"
+		  id="dob" 
+		  name="dob"
 		  min="1926-01-01"
 		  max="2026-10-23" 
-		  required> <br><br>
+		  oninput="checkdob()" 
+		  onchange="checkdob()"
+		  required> 
+		<span id="dob_message"></span><br><br>
 
 	  <!-- Below will be the SSN input -->
 	 <table>
