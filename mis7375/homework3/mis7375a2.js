@@ -5,7 +5,8 @@ function setup() {
   checkemail();
 }
 
-/* pwdentry function will validate the password inputs and determine whether it differs from or matches a user ID input */
+/* pwdentry function will validate the password inputs and determine whether it differs from or matches a user ID input 
+I used AI (ChatGPT) to assist with the checks.forEach method */
 function pwdentry() {
   var passwordInput = document.getElementById("pwd1");
   var userIdInput = document.getElementById("userid");
@@ -140,6 +141,7 @@ function checkuser() {
 
 /* The checkdob JavaScript function will validate the inputted birth date
 	Determines if the entered date is either more than 120 years ago, exactly 120 years ago, or less than 120 years ago
+	I used AI (ChatGPT) to assist with some of the checkdob JavaScript function
 */
 function checkdob() {
   var dobInput = document.getElementById("dob");
