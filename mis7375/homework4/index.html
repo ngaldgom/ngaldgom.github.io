@@ -541,10 +541,15 @@ Description: This document is the medical form WITH review, clear, and submit bu
 
   <!-- Some JavaScript to display the date in the header and keep the header fixed on scroll is below -->
   <script>
-	  // Displays the current date in the header
-	  var dt = new Date().toDateString();
-	  var sentence = "Today is: " + dt;
-	  document.getElementById("date-display").textContent = sentence;
+	  // Changed to display the date and dynamically changing current time (used a JavaScript function called updateDateTime)
+	  function updateDateTime() {
+        var dt = new Date();
+        
+		document.getElementById("date-display").textContent = "Today is: " + dt.toDateString() + dt.toLocaleTimeString();
+      }
+
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
 
 	  // An on-scroll fixed header is below
 	  window.onscroll = function() {myFunction()};
