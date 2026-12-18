@@ -1,0 +1,35 @@
+/*
+This is the CSS file for Assignment 1
+External CSS will be used for the header display
+This CSS file will also be used for the div containing the form
+*/
+
+.head-materials{
+display: flex;
+align-items: center;
+gap: 350px;
+}
+
+.banner{
+font-family: "Lucida Handwriting", cursive;
+}
+
+.medical-form{
+background-color: #FF9E59;
+}
+
+.footer-appearance{
+background-color: #F0E130;
+}
+
+/* displayformdata will have different background color for <p> tag */
+#displayformdata{
+background-color: #FFEBCD;
+}
+
+/* head will be referenced as a class attribute in the div tag for the HTML page's header
+  This will implement the on-scroll fixed header that keeps it's position even when the page is scrolled
+*/
+.head {
+  background-color: white;
+}
