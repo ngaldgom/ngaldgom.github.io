@@ -32,6 +32,6 @@ background-color: #FFEBCD;
 */
 .head {
   background-color: white;
-  position: sticky;
+  position: fixed;
   top: 0;
 }
