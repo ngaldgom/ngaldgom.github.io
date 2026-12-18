@@ -49,6 +49,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
 				name="fname" 
 				minlength="1"
 				maxlength="30"
+				placeholder="ex. DeMeco (req'd)"
 				oninput="checkname()"
 				onfocus="checkname()"
 				onblur="checkname()"
@@ -60,6 +61,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
             <input type="text" 
 				id="mname" 
 				name="mname" 
+				placeholder="ex. C"
 				pattern="[A-Z]{1}">
           </td>
           <td>
@@ -69,6 +71,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
 				name="lname" 
 				minlength="1"
 				maxlength="30"
+				placeholder="ex. Ryans (req'd)"
 				oninput="checkname()"
 				onfocus="checkname()"
 				onblur="checkname()"
@@ -107,7 +110,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
   				  inputmode="numeric" 
   				  pattern="\d{3}-\d{2}-\d{4}" 
   				  maxlength="11" 
-  				  placeholder="123-45-6789 (req'd)" 
+  				  placeholder="ex. 123-45-6789 (req'd)" 
   				  title="Enter a 9-digit SSN in the format XXX-XX-XXXX" 
   				  required
 			  />
@@ -128,6 +131,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
             <input type="email" 
 				id="email" 
 				name="email" 
+				placeholder="ex. joedoe@aol.com (req'd)"
 				oninput="checkemail()"
 				onfocus="checkemail()"
 				onblur="checkemail()"
@@ -141,6 +145,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
             <input type="text" 
 				id="phonenum" 
 				name="phonenum" 
+				placeholder="ex. 123-456-7890 (req'd)"
 				pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" 
 				required>
 		  </td>
@@ -158,6 +163,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
       <input type="text" 
 		  id="address1" 
 		  name="address1"
+		  placeholder="ex. 21 Moab St (req'd)"
 		  minlength="2"
 		  maxlength="30"
 		  required> <br><br>
@@ -179,6 +185,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
             <input type="text" 
 				id="city" 
 				name="city" 
+				placeholder="ex. Moab (req'd)"
 				minlength="2"
 				maxlength="30"
 				required>
@@ -262,6 +269,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
             <input type="text" 
 				id="zip" 
 				name="zip" 
+				placeholder="ex. 77002 (req'd)"
 				minlength="5"
 				maxlength="10"
 				pattern="\d{5}(-\d{4})?" 
@@ -386,6 +394,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
 			  <td>
 				  <textarea id="describer" 
 					  name="describer" 
+					  placeholder="(Tell if possible)"
 					  rows="5" 
 					  cols="60">
 					  </textarea>
@@ -404,6 +413,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
 				  <input type="text" 
 					  id="userid" 
 					  name="userid" 
+					  placeholder="req'd"
 					  oninput="checkuser()"
 					  onfocus="checkuser()"
 					  onblur="checkuser()"
@@ -425,6 +435,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
 					  id="pwd1" 
 					  name="pwd1" 
 					  minlength="8" 
+					  placeholder="req'd"
 					  pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
 					  oninput="pwdentry()" 
 					  onfocus="pwdentry()" 
@@ -437,6 +448,7 @@ Description: This document is the medical form WITH review, clear, and submit bu
 					  id="pwd2" 
 					  name="pwd2" 
 					  minlength="8"
+					  placeholder="MUST match password 1 (req'd)"
 					  pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" 
 					  oninput="checkpwd2()" 
 					  onfocus="checkpwd2()" 
