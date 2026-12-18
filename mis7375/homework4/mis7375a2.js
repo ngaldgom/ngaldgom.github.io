@@ -1,12 +1,64 @@
 // Password validation and confirmation messages for indexcopy.html.
+var firstnameflag = 1; // 1 = First Name invalid; 0 = valid.
+var submitClicked = false;
 function setup() {
   pwdentry();
   checkpwd2();
-  checkemail();
+  checkdob();
+  grabdata1();
 }
 
-/* pwdentry function will validate the password inputs and determine whether it differs from or matches a user ID input 
-I used AI (ChatGPT) to assist with the checks.forEach method */
+// Date-of-birth age validation: reject future dates and dates more than 120 years ago.
+function checkdob() {
+  var dobInput = document.getElementById("dob");
+  var message = document.getElementById("dob_message");
+  if (!dobInput || !message) return false;
+
+  var value = dobInput.value;
+  if (value.length === 0) {
+    message.textContent = "";
+    dobInput.setCustomValidity("");
+    return false;
+  }
+
+  var parts = value.split("-");
+  var birthDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (parts.length !== 3 || birthDate.getFullYear() !== Number(parts[0]) ||
+      birthDate.getMonth() !== Number(parts[1]) - 1 || birthDate.getDate() !== Number(parts[2])) {
+    message.textContent = "Enter a valid date of birth.";
+    dobInput.setCustomValidity("Enter a valid date of birth.");
+    return false;
+  }
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  if (birthDate > today) {
+    message.textContent = "Date of birth cannot be in the future.";
+    dobInput.setCustomValidity("Date of birth cannot be in the future.");
+    return false;
+  }
+
+  var cutoff = new Date(today.getFullYear() - 120, today.getMonth(), today.getDate());
+  if (cutoff.getMonth() !== today.getMonth()) {
+    cutoff = new Date(today.getFullYear() - 120, today.getMonth() + 1, 0);
+  }
+
+  if (birthDate < cutoff) {
+    message.textContent = "More than 120 years old.";
+    dobInput.setCustomValidity("Date of birth must be no more than 120 years ago.");
+    return false;
+  }
+
+  if (birthDate.getTime() === cutoff.getTime()) {
+    message.textContent = "Exactly 120 years old.";
+  } else {
+    message.textContent = "Less than 120 years old.";
+  }
+  dobInput.setCustomValidity("");
+  return true;
+}
+
+
 function pwdentry() {
   var passwordInput = document.getElementById("pwd1");
   var userIdInput = document.getElementById("userid");
@@ -47,10 +99,6 @@ function pwdentry() {
   return allValid;
 }
 
-/* checkpwd2 function will also perform JavaScript validation for both the original password and input values
-	Determines that they meet the requirements for Assignment 3 and whether the re-entered password matches the user ID or not
-	Checks that if it matches the original password's inputted value
-*/
 function checkpwd2() {
   var passwordInput = document.getElementById("pwd1");
   var confirmationInput = document.getElementById("pwd2");
@@ -83,7 +131,7 @@ function checkpwd2() {
   return matches;
 }
 
-/* Email validation with Regular Expression that will be performed through JavaScript */
+/* Email validation that will be performed through JavaScript */
 function checkemail() {
   e = document.getElementById("email").value;
   if (e.length <= 0) {
@@ -95,30 +143,6 @@ function checkemail() {
     }
     else {
       document.getElementById("email_message").innerHTML = "Fix the email format";
-    }
-  }
-}
-
-/* Name validation that will be performed through JavaScript */
-function checkname() {
-  f = document.getElementById("fname").value;
-  l = document.getElementById("lname").value;
-  if (f.length <= 0 && l.length <= 0) {
-    document.getElementById("name_message").innerHTML = "Enter your name";
-  }
-  /* Perform validation with different messages based on the name requirements for Assignment 3 */
-  else {
-    if (f.match(/^[A-Za-z'-]{1,30}$/) && l.match(/^[A-Za-z'-]{1,30}$/)) {
-      document.getElementById("name_message").innerHTML = "";
-    }
-    else if (!/^[A-Za-z'-]{1,30}$/.test(f) && /^[A-Za-z'-]{1,30}$/.test(l)) {
-      document.getElementById("name_message").innerHTML = "Fix first name";
-    }
-    else if (/^[A-Za-z'-]{1,30}$/.test(f) && !/^[A-Za-z'-]{1,30}$/.test(l)) {
-      document.getElementById("name_message").innerHTML = "Fix last name";
-    }
-    else {
-	document.getElementById("name_message").innerHTML = "Please fix your name";
     }
   }
 }
@@ -139,88 +163,61 @@ function checkuser() {
   }
 }
 
-/* The checkdob JavaScript function will validate the inputted birth date
-	Determines if the entered date is either more than 120 years ago, exactly 120 years ago, or less than 120 years ago
-	I used AI (ChatGPT) to assist with some of the checkdob JavaScript function
-*/
-function checkdob() {
-  var dobInput = document.getElementById("dob");
-  var message = document.getElementById("dob_message");
-  if (!dobInput || !message) return false;
+/* Validate the first and last names and keep the First Name flag current. */
+function checkname() {
+  var firstNameInput = document.getElementById("fname");
+  var lastNameInput = document.getElementById("lname");
+  var message = document.getElementById("name_message");
+  if (!firstNameInput || !lastNameInput) return false;
 
-  var value = dobInput.value;
-  if (value.length === 0) {
-    message.textContent = "";
-    dobInput.setCustomValidity("");
-    return false;
+  var firstValid = setupCookie();
+  var lastValid = /^[A-Za-z'-]{1,30}$/.test(lastNameInput.value);
+
+  if (message) {
+    if (!firstNameInput.value && !lastNameInput.value) {
+      message.textContent = "Enter your name";
+    } else if (!firstValid && lastValid) {
+      message.textContent = "Fix first name";
+    } else if (firstValid && !lastValid) {
+      message.textContent = "Fix last name";
+    } else if (!firstValid && !lastValid) {
+      message.textContent = "Please fix your name";
+    } else {
+      message.textContent = "";
+    }
   }
 
-  var parts = value.split("-");
-  var birthDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-  if (parts.length !== 3 || birthDate.getFullYear() !== Number(parts[0]) ||
-      birthDate.getMonth() !== Number(parts[1]) - 1 || birthDate.getDate() !== Number(parts[2])) {
-    message.textContent = "Enter a valid date of birth.";
-    dobInput.setCustomValidity("Enter a valid date of birth.");
-    return false;
-  }
-
-  var today = new Date();
-  today.setHours(0, 0, 0, 0);
-  if (birthDate > today) {
-    message.textContent = "Date of birth cannot be in the future.";
-    dobInput.setCustomValidity("Date of birth cannot be in the future.");
-    return false;
-  }
-
-  var cutoff = new Date(today.getFullYear() - 120, today.getMonth(), today.getDate());
-  if (cutoff.getMonth() !== today.getMonth()) {
-    cutoff = new Date(today.getFullYear() - 120, today.getMonth() + 1, 0);
-  }
-
-	/* Change HTML input if more than 120 years ago */
-  if (birthDate < cutoff) {
-    message.textContent = "More than 120 years old.";
-    dobInput.setCustomValidity("Date of birth must be no more than 120 years ago.");
-    return false;
-  }
-
-	/* If less than or exactly within 120 years, the birthday is good */
-  if (birthDate.getTime() === cutoff.getTime()) {
-    message.textContent = "Exactly 120 years old.";
-  } else {
-    message.textContent = "Less than 120 years old.";
-  }
-  dobInput.setCustomValidity("");
-  return true;
+  checkflags();
+  return firstValid && lastValid;
 }
 
-/* reviewform JavaScript function will determine whether the validation tests for the ADVANCED editing pass or fail
-	This will be done by clicking the VALIDATION button
-	Once clicked, the SUBMIT button will appear or stay disabled whether all validation tests pass or fail
-*/
-// Validate the form and show one success or failure alert.
-function reviewform() {
-  error_flag = "0";
-  checkdob();
-  pwdentry();
-  checkpwd2();
-  checkemail();
-  checkuser();
-  checkname();
-  // etc...
-  console.log("Error flag: "+error_flag);
-  if (error_flag == "1") {
-    alert("Fix the errors");
-  }
-  else {
-    document.getElementById("submit").disabled = false;
-  }
+// Return whether the First Name validation flag is clear.
+function checkflags() {
+  return firstnameflag === 0;
 }
 
-/* Inputted values in the form will be grabbed when the REVIEW button is clicked, calling the grabdata1() function
-  grabdata1 function will be referenced in the onclick attribute in the <button type="button"> tag
-*/
 
+// Render the collected form values in the review paragraph.
+function displayformdata(rows) {
+  var output = document.getElementById("displayformdata");
+  if (!output) return;
+
+  output.replaceChildren();
+  if (rows.length === 0) {
+    output.textContent = "No form values to review.";
+    return;
+  }
+
+  rows.forEach(function (row, index) {
+    var label = document.createElement("strong");
+    label.textContent = row.label + ": ";
+    output.appendChild(label);
+    output.appendChild(document.createTextNode(row.value));
+    if (index < rows.length - 1) output.appendChild(document.createElement("br"));
+  });
+}
+
+// Collect the current form values when REVIEW is clicked.
 function grabdata1() {
   var form = document.getElementById("makeaccount");
   if (!form) return;
@@ -249,25 +246,145 @@ function grabdata1() {
   displayformdata(rows);
 }
 
-/* displayformdata function will be called in the <p></p> tag after the table
-  The user's input values from the form will be rendered and displayed
-*/
+// Validate the form and show one success or failure alert.
+function reviewform() {
+  error_flag = "0";
+  checkdob();
+  pwdentry();
+  checkpwd2();
+  checkemail();
+  checkuser();
+  checkname();
+  // etc...
+  console.log("Error flag: "+error_flag);
+  if (error_flag == "1") {
+    alert("Fix the errors");
+  }
+  else {
+    document.getElementById("submit").disabled = false;
+  }
+}
 
-function displayformdata(rows) {
-  var output = document.getElementById("displayformdata");
-  if (!output) return;
-
-  output.replaceChildren();
-  if (rows.length === 0) {
-    output.textContent = "No form values to review.";
-    return;
+function setCookie(cname, cvalue, exdays) {
+  var expires = new Date();
+  expires.setTime(expires.getTime() + (exdays * 24 * 60 * 60 * 1000));
+  try {
+    document.cookie = encodeURIComponent(cname) + "=" + encodeURIComponent(cvalue) +
+      ";expires=" + expires.toUTCString() + ";path=/;SameSite=Lax";
+  } catch (error) {
+    // Continue with web storage when cookies are unavailable (for example, file:// pages).
   }
 
-  rows.forEach(function (row, index) {
-    var label = document.createElement("strong");
-    label.textContent = row.label + ": ";
-    output.appendChild(label);
-    output.appendChild(document.createTextNode(row.value));
-    if (index < rows.length - 1) output.appendChild(document.createElement("br"));
-  });
+  try {
+    var storageKey = "medicalFormCookie_" + cname;
+    if (exdays < 0 || cvalue === "") {
+      localStorage.removeItem(storageKey);
+    } else {
+      localStorage.setItem(storageKey, cvalue);
+    }
+  } catch (error) {
+    // Storage may be unavailable; the cookie attempt above still stands.
+  }
+}
+
+// Save the current First Name only when its input rule is satisfied.
+function setupCookie() {
+  var firstNameInput = document.getElementById("fname");
+  if (!firstNameInput) {
+    firstnameflag = 1;
+    return false;
+  }
+
+  var firstName = firstNameInput.value;
+  var valid = /^[A-Za-z'-]{1,30}$/.test(firstName);
+  firstnameflag = valid ? 0 : 1;
+  firstNameInput.setCustomValidity(valid ? "" : "Enter 1 to 30 letters, hyphens, or apostrophes.");
+
+  if (valid) setCookie("fname", firstName, 1);
+  return valid;
+}
+
+function getCookie(cname) {
+  var name = encodeURIComponent(cname) + "=";
+  var cookies = "";
+  try {
+    cookies = document.cookie;
+  } catch (error) {
+    cookies = "";
+  }
+  cookies = cookies.split(";");
+
+  for (var i = 0; i < cookies.length; i++) {
+    var cookie = cookies[i].trim();
+    if (cookie.indexOf(name) === 0) {
+      try {
+        return decodeURIComponent(cookie.substring(name.length));
+      } catch (error) {
+        break;
+      }
+    }
+  }
+
+  try {
+    return localStorage.getItem("medicalFormCookie_" + cname) || "";
+  } catch (error) {
+    return "";
+  }
+}
+
+function checkCookie() {
+  var firstNameInput = document.getElementById("fname");
+  if (!firstNameInput) {
+    firstnameflag = 1;
+    return false;
+  }
+
+  var savedFirstName = getCookie("fname");
+  if (!savedFirstName) return false;
+
+  var message = "Welcome back " + savedFirstName + ".\nPress OK to confirm or Cancel if this isn't " + savedFirstName + ".";
+  if (confirm(message)) {
+    firstNameInput.value = savedFirstName;
+    checkname();
+    return firstnameflag === 0;
+  }
+
+  setCookie("fname", "", -1);
+  firstnameflag = 1;
+  return false;
+}
+
+function markSubmitClicked() {
+  submitClicked = true;
+  setCookie("fname_prompt_after_submit", "1", 1);
+  try {
+    sessionStorage.setItem("fname_prompt_after_submit", "1");
+  } catch (error) {
+    // Use the cookie or window.name fallback.
+  }
+  var nameMarker = "|fname_prompt_after_submit|";
+  if (window.name.indexOf(nameMarker) === -1) window.name += nameMarker;
+}
+
+function checkCookieAfterSubmit() {
+  var nameMarker = "|fname_prompt_after_submit|";
+  var shouldPrompt = submitClicked ||
+    getCookie("fname_prompt_after_submit") === "1" ||
+    window.name.indexOf(nameMarker) !== -1;
+  try {
+    shouldPrompt = shouldPrompt || sessionStorage.getItem("fname_prompt_after_submit") === "1";
+    sessionStorage.removeItem("fname_prompt_after_submit");
+  } catch (error) {
+    // Use the in-memory, cookie, or window.name fallback.
+  }
+  window.name = window.name.split(nameMarker).join("");
+  if (!shouldPrompt) return false;
+
+  submitClicked = false;
+  setCookie("fname_prompt_after_submit", "", -1);
+  if (!checkCookie()) {
+    alert("No saved First Name cookie was found.");
+    return false;
+  }
+  return true;
 }
