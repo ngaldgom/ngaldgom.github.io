@@ -192,6 +192,29 @@ function checkdob() {
   return true;
 }
 
+/* reviewform JavaScript function will determine whether the validation tests for the ADVANCED editing pass or fail
+	This will be done by clicking the VALIDATION button
+	Once clicked, the SUBMIT button will appear or stay disabled whether all validation tests pass or fail
+*/
+// Validate the form and show one success or failure alert.
+function reviewform() {
+  error_flag = "0";
+  checkdob();
+  pwdentry();
+  checkpwd2();
+  checkemail();
+  checkuser();
+  checkname();
+  // etc...
+  console.log("Error flag: "+error_flag);
+  if (error_flag == "1") {
+    alert("Fix the errors");
+  }
+  else {
+    document.getElementById("submit").disabled = false;
+  }
+}
+
 /* Inputted values in the form will be grabbed when the REVIEW button is clicked, calling the grabdata1() function
   grabdata1 function will be referenced in the onclick attribute in the <button type="button"> tag
 */
